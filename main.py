@@ -120,10 +120,9 @@ async def scan_barcode(scan: Annotated[ScanImage, Depends()]):
 async def get_history_last_month(user_id: int, session: SessionDep):
     """
     get historic for a user in current month
-    ### path param user_id: integer (must exist)
+    ## path param user_id: integer (must exist)
 
-    :response:
-
+    ## response:
      [
         {
                "id": 1,
