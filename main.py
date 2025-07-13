@@ -87,7 +87,7 @@ async def scan_barcode(scan: Annotated[ScanImage, Depends()]):
            Scanning a food image barcode
 
            ## path params :
-           - `type`: must be `"image"`
+           - `type`: must be `"code"`
            - `user_id`: ID of existing user : (for now :(!)
 
            ## Form multipart/form-data :
