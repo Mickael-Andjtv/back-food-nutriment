@@ -31,14 +31,14 @@ class ScanBase(SQLModel):
 class ScanBD(ScanBase, table=True):
     id: int | None = Field(primary_key=True, default=None)
     date: datetime = Field(default=datetime.now())
-    nutrition: list[str] = Field(sa_column=Column(JSON), default=[])
+    nutrition: dict = Field(sa_column=Column(JSON), default={})
 
     user_id: int | None  = Field(default=None, foreign_key="userdb.id")
     user: UserDB | None = Relationship(back_populates='scan')
 
 class ScanBack(ScanBase):
     id: int
-    nutrition: list[str] = []
+    nutrition: dict = {}
 
 class ScanCreate(ScanBase):
     user_id:int

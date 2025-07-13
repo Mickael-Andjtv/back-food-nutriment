@@ -4,7 +4,6 @@ from database import  get_session,Session, create_table
 from contextlib import  asynccontextmanager
 from models import UserCreate, UserBack, UserDB, ScanBD, ScanCreate, ScanBack
 import requests
-import  pprint
 
 API_TOKEN = "249676835913ccd66007f73d804c7eaabae1c1a6"
 headers = {"Authorization": f"Bearer {API_TOKEN}"}
@@ -50,12 +49,14 @@ async  def scan_image(session: SessionDep, file: UploadFile, scan: Annotated[Sca
     response = requests.post(api_url+endpoint, files={'image': (file.filename, content_file)},
                              headers=headers)
     resp = response.json()
-    result_name = resp['recognition_results'][0]['name']
-    print(result_name)
-    scan = ScanBD(**scan.model_dump())
-    session.add(scan)
+    name = resp['recognition_results'][0]['name']
+
+    nutriments = get_nutriments(name)
+    scan_dict = {**scan.model_dump(), "nutrition":nutriments}
+    scan_db = ScanBD(**scan_dict)
+    session.add(scan_db)
     session.commit()
-    session.refresh(scan)
-    return scan
+    session.refresh(scan_db)
+    return scan_db
 
 
