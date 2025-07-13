@@ -134,7 +134,7 @@ async def get_history_last_month(user_id: int, session: SessionDep):
            .....
     ]
 
-    NB: DON'T WAST A LOT PLEASE
+    ## NB: DON'T WAST A LOT PLEASE
 
     """
     date = datetime.now()
