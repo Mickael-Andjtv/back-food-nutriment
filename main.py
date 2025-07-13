@@ -6,6 +6,8 @@ from models import UserCreate, UserBack, UserDB, ScanBack
 from dependance import SessionDep, ScanImage
 
 
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     create_table()

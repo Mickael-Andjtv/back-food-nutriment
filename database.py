@@ -1,7 +1,10 @@
 from  sqlmodel import  Session, create_engine, select, SQLModel
 from typing import  Annotated
+import os
+from dotenv import load_dotenv
+load_dotenv()
 
-engine = create_engine("postgresql://postgres:Mika@localhost:5432/scanFood")
+engine = create_engine(os.getenv("DATABASE_URL"))
 
 def create_table():
     SQLModel.metadata.create_all(engine)

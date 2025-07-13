@@ -7,8 +7,11 @@ from database import Session, get_session
 from models import ScanCreate, ScanBD
 from nutrition import get_nutrition, get_nutrition_barcode
 import requests
+import os
+from dotenv import load_dotenv
+load_dotenv()
 
-API_TOKEN = "249676835913ccd66007f73d804c7eaabae1c1a6"
+API_TOKEN = os.getenv("API_TOKEN")
 headers = {"Authorization": f"Bearer {API_TOKEN}"}
 
 SessionDep = Annotated[Session, Depends(get_session)]
