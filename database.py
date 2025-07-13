@@ -6,7 +6,10 @@ load_dotenv()
 engine = create_engine(os.getenv("POSTGRES_URL"))
 
 def create_table():
-    SQLModel.metadata.create_all(engine)
+    try :
+        SQLModel.metadata.create_all(engine)
+    except:
+        print("error engine")
 
 def get_session():
     with Session(engine) as session:
