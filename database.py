@@ -1,5 +1,4 @@
 from  sqlmodel import  Session, create_engine, select, SQLModel
-from typing import  Annotated
 import os
 from dotenv import load_dotenv
 load_dotenv()
