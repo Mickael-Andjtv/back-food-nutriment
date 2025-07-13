@@ -23,4 +23,4 @@ def get_nutrition_barcode(barcode: str):
     }
     res = requests.get(url, params=params)
     data = res.json()
-    return {"product_name": data["products"][0]['product_name'], "nutriments": data["products"][0]['nutriments']}
+    return {"product_name": data["product"]['product_name'], "nutriments": data["product"]['nutriments']}
