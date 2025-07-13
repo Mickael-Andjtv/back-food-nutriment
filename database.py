@@ -1,4 +1,4 @@
-from  sqlmodel import  Session, create_engine, select, SQLModel
+from  sqlmodel import  Session, create_engine, select, SQLModel, extract
 import os
 from dotenv import load_dotenv
 load_dotenv()

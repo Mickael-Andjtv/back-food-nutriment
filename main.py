@@ -1,8 +1,9 @@
+from datetime import datetime
 from fastapi import FastAPI, Depends
 from typing import Annotated
-from database import create_table
+from database import create_table, select, extract
 from contextlib import asynccontextmanager
-from models import UserCreate, UserBack, UserDB, ScanBack
+from models import UserCreate, UserBack, UserDB, ScanBack, ScanBD
 from dependance import SessionDep, ScanImage
 
 
@@ -12,7 +13,8 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(lifespan=lifespan, title="Nutriment scan API", description="An API that scann a image for food or/and barcode to receive their nutriments")
+app = FastAPI(lifespan=lifespan, title="Nutriment scan API",
+              description="An API that scann a image for food or/and barcode to receive their nutriments")
 
 
 @app.post('/user/', response_model=UserBack, tags=["user"])
@@ -71,7 +73,7 @@ async def scan_image(scan: Annotated[ScanImage, Depends()]):
        }
        ```
 
-        NB:  150 requests for now so please don't waste more
+        NB:  150 requests FOR NOW SO SAVE THE REQUEST :)
        .
        """
     scan_db = scan.get_nutrition(await  scan.scan_image())
@@ -104,7 +106,7 @@ async def scan_barcode(scan: Annotated[ScanImage, Depends()]):
            }
            ```
 
-            NB: pay attention! only 10 Request/seconde => Ip Banned so be careful please :(
+            NB: PAY ATTENTION! ONLY 10 Request/seconde => IP BANNED SO BE CAREFUL PLEASE :(
            .
            """
     scan_bd = scan.get_nutrition(await scan.scan_code_bar())
@@ -112,6 +114,36 @@ async def scan_barcode(scan: Annotated[ScanImage, Depends()]):
     scan.session.commit()
     scan.session.refresh(scan_bd)
     return scan_bd
+
+
+@app.get('/history/last/month/{user_id}', response_model=list[ScanBack], tags=["scan"])
+async def get_history_last_month(user_id: int, session: SessionDep):
+    """
+    get historic for a user in current month
+    ### path param user_id: integer (must exist)
+
+    :response:
+
+     [
+        {
+               "id": 1,
+               "type": "image",
+               "nutrition": [
+                   "energy-kcal", "carbohydrates", "proteins", ...
+               ]
+           },
+           .....
+    ]
+
+    NB: DON'T WAST A LOT PLEASE
+
+    """
+    date = datetime.now()
+    month = date.month
+    year = date.year
+    statement = select(ScanBD).where(extract('month', ScanBD.date) == month, extract('year', ScanBD.date) == year)
+    results = session.exec(statement)
+    return results
 
 
 @app.get("/")
