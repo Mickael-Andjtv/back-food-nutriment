@@ -3,7 +3,7 @@ import os
 from dotenv import load_dotenv
 load_dotenv()
 
-engine = create_engine(os.getenv("DATABASE_URL"))
+engine = create_engine(os.getenv("POSTGRES_URL"))
 
 def create_table():
     SQLModel.metadata.create_all(engine)
