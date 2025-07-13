@@ -40,3 +40,7 @@ async def scan_barcode(scan: Annotated[ScanImage, Depends()]):
     scan.session.commit()
     scan.session.refresh(scan_bd)
     return scan_bd
+
+@app.get("/")
+def read_root():
+    return {"Hello": "World"}
