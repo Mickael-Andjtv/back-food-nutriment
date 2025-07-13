@@ -1,6 +1,7 @@
 from sqlmodel import  Field, SQLModel, Relationship
 from  datetime import  datetime
 from  typing import  Literal
+from  enum import  Enum
 
 class UserBase(SQLModel):
     name: str
@@ -19,9 +20,12 @@ class UserCreate(UserBase):
 class UserBack(UserBase):
     id: int
 
+class Type(str, Enum):
+    code = "code"
+    image = "image"
 
 class ScanBase(SQLModel):
-    type: Literal["code", "image"] = Field(default="image")
+    type: Type = Type.image
 
 class ScanBD(ScanBase, table=True):
     id: int | None = Field(primary_key=True, default=None)
