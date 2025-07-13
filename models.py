@@ -1,4 +1,5 @@
-from sqlmodel import  Field, SQLModel, Relationship
+from rich.table import Column
+from sqlmodel import  Field, SQLModel, Relationship,Column, JSON
 from  datetime import  datetime
 from  typing import  Literal
 from  enum import  Enum
@@ -30,9 +31,9 @@ class ScanBase(SQLModel):
 class ScanBD(ScanBase, table=True):
     id: int | None = Field(primary_key=True, default=None)
     date: datetime = Field(default=datetime.now())
-    nutrition: list[str] = []
+    nutrition: list[str] = Field(sa_column=Column(JSON), default=[])
 
-    user_id: int | None  = Field(default=None, foreign_key="user.id")
+    user_id: int | None  = Field(default=None, foreign_key="userdb.id")
     user: UserDB | None = Relationship(back_populates='scan')
 
 class ScanBack(ScanBase):
@@ -40,5 +41,5 @@ class ScanBack(ScanBase):
     nutrition: list[str] = []
 
 class ScanCreate(ScanBase):
-    pass
+    user_id:int
 
