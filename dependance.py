@@ -6,18 +6,11 @@ from nutrition import get_nutrition_image, get_nutrition_barcode
 import requests
 import os
 from dotenv import load_dotenv
-import cloudmersive_barcode_api_client
-from cloudmersive_barcode_api_client.rest import ApiException
-import tempfile
 
 load_dotenv()
 
 API_TOKEN = os.getenv("API_TOKEN")
-BARCODE_API_KEY = os.getenv("API_TOKEN_CLOUD")
 headers = {"Authorization": f"Bearer {API_TOKEN}"}
-
-api_instance = cloudmersive_barcode_api_client.BarcodeScanApi()
-api_instance.api_client.configuration.api_key['Apikey'] = BARCODE_API_KEY
 
 SessionDep = Annotated[Session, Depends(get_session)]
 
