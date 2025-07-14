@@ -1,21 +1,16 @@
 import requests
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
-def get_nutrition(name: str):
-    url = "https://world.openfoodfacts.org/cgi/search.pl"
-    params = {
-        "search_terms": name,
-        "search_simple": 1,
-        "action": "process",
-        "json": 1,
-        # "fields": "product_name,nutriments",
-        "page_size": 1,
-    }
-    res = requests.get(url, params=params)
+def get_nutrition_image(name: str):
+    url = f"https://api.calorieninjas.com/v1/nutrition?query={name}"
+    res = requests.get(url, headers={'X-Api-Key': os.getenv("API_TOKEN_NINJA")})
     data = res.json()
-    return {"product_name": data["products"][0].get('product_name',
-                                                    data['products'][0].get('categories_old', "not specified")),
-            "nutriments": data["products"][0]['nutriments'], "details": data["products"][0]}
+    return {"product_name": name,
+            "nutriments": data.get('items', [])}
 
 
 def get_nutrition_barcode(barcode: str):

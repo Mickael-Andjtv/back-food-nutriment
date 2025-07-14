@@ -2,7 +2,7 @@ from typing import Annotated
 from fastapi import Depends, UploadFile, HTTPException, status
 from database import Session, get_session
 from models import ScanCreate, ScanBD
-from nutrition import get_nutrition, get_nutrition_barcode
+from nutrition import get_nutrition_image, get_nutrition_barcode
 import requests
 import os
 from dotenv import load_dotenv
@@ -17,7 +17,6 @@ BARCODE_API_KEY = os.getenv("API_TOKEN_CLOUD")
 headers = {"Authorization": f"Bearer {API_TOKEN}"}
 
 api_instance = cloudmersive_barcode_api_client.BarcodeScanApi()
-api_instance.api_client.configuration.api_key = {}
 api_instance.api_client.configuration.api_key['Apikey'] = BARCODE_API_KEY
 
 SessionDep = Annotated[Session, Depends(get_session)]
@@ -71,7 +70,7 @@ class ScanImage:
 
     def get_nutrition(self, option: str):
         if not option.isdigit():
-            nutrition = get_nutrition(option)
+            nutrition = get_nutrition_image(option)
             return ScanBD(**{**self.scan.model_dump(), "nutrition": nutrition})
         nutrition = get_nutrition_barcode(option)
         return ScanBD(**{**self.scan.model_dump(), "nutrition": nutrition})
