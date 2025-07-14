@@ -67,12 +67,6 @@ def sign_up(user: UserCreate, session: SessionDep):
     return user
 
 
-"""
-    login()
-    sendOTP(email)
-"""
-
-
 @app.post("/scan/image/{type}/{user_id}", response_model=ScanBack, tags=["scan"])
 async def scan_image(scan: Annotated[ScanImage, Depends()]):
     """
