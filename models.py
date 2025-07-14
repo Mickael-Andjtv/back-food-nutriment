@@ -1,7 +1,5 @@
-from rich.table import Column
 from sqlmodel import  Field, SQLModel, Relationship,Column, JSON
 from  datetime import  datetime
-from  typing import  Literal
 from  enum import  Enum
 
 class UserBase(SQLModel):

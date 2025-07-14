@@ -1,9 +1,7 @@
 from datetime import datetime
 from fastapi import FastAPI, Depends
 from typing import Annotated
-
 from starlette.middleware.cors import CORSMiddleware
-
 from database import create_table, select, extract
 from contextlib import asynccontextmanager
 from models import UserCreate, UserBack, UserDB, ScanBack, ScanBD
