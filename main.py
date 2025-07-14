@@ -1,6 +1,9 @@
 from datetime import datetime
 from fastapi import FastAPI, Depends
 from typing import Annotated
+
+from starlette.middleware.cors import CORSMiddleware
+
 from database import create_table, select, extract
 from contextlib import asynccontextmanager
 from models import UserCreate, UserBack, UserDB, ScanBack, ScanBD
@@ -15,6 +18,20 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan, title="Nutriment scan API",
               description="An API that scann a image for food or/and barcode to receive their nutriments")
+
+origins = [
+    "http://localhost",
+    "http://localhost:8000",
+    "http://127.0.0.1:5500",
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 @app.post('/user/', response_model=UserBack, tags=["user"])
@@ -48,6 +65,12 @@ def sign_up(user: UserCreate, session: SessionDep):
     session.commit()
     session.refresh(user)
     return user
+
+
+"""
+    login()
+    sendOTP(email)
+"""
 
 
 @app.post("/scan/image/{type}/{user_id}", response_model=ScanBack, tags=["scan"])

@@ -42,6 +42,8 @@ class ScanImage:
         response = requests.post(api_url + endpoint, files={'image': (self.file.filename, content_file)},
                                  headers=headers)
         resp = response.json()
+        if 'recognition_results' not in resp:
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=resp)
         name: str = resp['recognition_results'][0]['name']
         return name
 
