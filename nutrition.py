@@ -13,11 +13,9 @@ def get_nutrition_image(name: str):
             "nutriments": data.get('items', [])}
 
 
-def get_nutrition_barcode(barcode: str):
-    url = f"https://world.openfoodfacts.net/api/v2/product/{barcode}"
-    params = {
-        "fields": "product_name,nutriments"
-    }
-    res = requests.get(url, params=params)
+def get_nutrition_barcode(image: bytes):
+    api_url = 'https://api.calorieninjas.com/v1/imagetextnutrition'
+    files = {"media": image}
+    res = requests.post(api_url, headers={'X-Api-Key': os.getenv("API_TOKEN_NINJA")}, files=files)
     data = res.json()
-    return {"product_name": data["product"]['product_name'], "nutriments": data["product"]['nutriments']}
+    return {"product_name": [i['name'] for i in data.get('items', "")], "nutriments": data.get('items', [])}

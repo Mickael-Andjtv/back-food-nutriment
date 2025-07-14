@@ -47,29 +47,10 @@ class ScanImage:
         return name
 
     async def scan_code_bar(self):
-        image_bytes = await self.load_image_bytes()
+        return await self.load_image_bytes()
 
-        with tempfile.NamedTemporaryFile(delete=False) as temp_file:
-            temp_file.write(image_bytes)
-            temp_file_path = temp_file.name
-
-        try:
-            api_response = api_instance.barcode_scan_image(image_file=temp_file_path)
-            print(api_response.raw_text)
-            return api_response.raw_text
-
-        except ApiException as e:
-            print(f"Erreur lors de l'appel API Cloudmersive : {e}")
-            raise HTTPException(status_code=status.HTTP_406_NOT_ACCEPTABLE,
-                                detail="Error scan code bar.")
-        except Exception as e:
-            print(f"Erreur inattendue : {e}")
-            raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Erreur interne du serveur.")
-        finally:
-            os.unlink(temp_file_path)
-
-    def get_nutrition(self, option: str):
-        if not option.isdigit():
+    def get_nutrition(self, option: str | bytes):
+        if not isinstance(option, bytes):
             nutrition = get_nutrition_image(option)
             return ScanBD(**{**self.scan.model_dump(), "nutrition": nutrition})
         nutrition = get_nutrition_barcode(option)
