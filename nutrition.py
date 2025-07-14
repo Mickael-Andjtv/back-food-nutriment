@@ -8,12 +8,14 @@ def get_nutrition(name: str):
         "search_simple": 1,
         "action": "process",
         "json": 1,
-        "fields": "product_name,nutriments",
+        # "fields": "product_name,nutriments",
         "page_size": 1,
     }
     res = requests.get(url, params=params)
     data = res.json()
-    return {"product_name": data["products"][0]['product_name'], "nutriments": data["products"][0]['nutriments']}
+    return {"product_name": data["products"][0].get('product_name',
+                                                    data['products'][0].get('categories_old', "not specified")),
+            "nutriments": data["products"][0]['nutriments'], "details": data["products"][0]}
 
 
 def get_nutrition_barcode(barcode: str):
