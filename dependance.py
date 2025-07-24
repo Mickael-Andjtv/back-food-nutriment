@@ -18,7 +18,12 @@ SessionDep = Annotated[Session, Depends(get_session)]
 
 
 class ScanImage:
-    def __init__(self, scan: Annotated[ScanCreate, Depends()], file: UploadFile, session: SessionDep):
+    def __init__(
+        self,
+        scan: Annotated[ScanCreate, Depends()],
+        file: UploadFile,
+        session: SessionDep,
+    ):
         self.scan = scan
         self.file = file
         self.session = session
@@ -30,16 +35,19 @@ class ScanImage:
         return self.image_bytes
 
     async def scan_image(self):
-        api_url = 'https://api.logmeal.es/v2'
-        endpoint = '/image/recognition/complete'
-        content_file = await  self.load_image_bytes()
-        response = requests.post(api_url + endpoint, files={'image': (self.file.filename, content_file)},
-                                 headers=headers)
+        api_url = "https://api.logmeal.es/v2"
+        endpoint = "/image/recognition/complete"
+        content_file = await self.load_image_bytes()
+        response = requests.post(
+            api_url + endpoint,
+            files={"image": (self.file.filename, content_file)},
+            headers=headers,
+        )
         response.raise_for_status()
         resp = response.json()
-        if 'recognition_results' not in resp:
+        if "recognition_results" not in resp:
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=resp)
-        name: str = resp['recognition_results'][0]['name']
+        name: str = resp["recognition_results"][0]["name"]
         return name
 
     async def scan_code_bar(self):
