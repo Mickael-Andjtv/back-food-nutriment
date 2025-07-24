@@ -35,11 +35,14 @@ class ScanImage:
         return self.image_bytes
 
     async def scan_image(self):
-        api_url = 'https://api.logmeal.es/v2'
-        endpoint = '/image/recognition/complete'
-        content_file = await  self.load_image_bytes()
-        response = requests.post(api_url + endpoint, files={'image': (self.file.filename, content_file)},
-                                 headers=headers)
+        api_url = "https://api.logmeal.es/v2"
+        endpoint = "/image/recognition/complete"
+        content_file = await self.load_image_bytes()
+        response = requests.post(
+            api_url + endpoint,
+            files={"image": (self.file.filename, content_file)},
+            headers=headers,
+        )
         response.raise_for_status()
         resp = response.json()
         if "recognition_results" not in resp:
