@@ -9,6 +9,7 @@ from database import Session, get_session
 from models import ScanCreate, ScanBD
 from nutrition import get_nutrition_image, get_nutrition_barcode
 load_dotenv()
+
 API_TOKEN = os.getenv("API_TOKEN")
 headers = {"Authorization": f"Bearer {API_TOKEN}"}
 
